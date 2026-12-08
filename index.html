@@ -140,24 +140,25 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
 
         <div class="lg:col-span-8 space-y-6">
-          <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono font-medium uppercase tracking-wider text-crimson">
-            <span class="w-1.5 h-1.5 rounded-full bg-crimson inline-block"></span>
-            PROSPECTIVE PH.D. / S.M. RESEARCHER · HUMAN-AI INTERACTION
+          <div class="inline-flex items-start gap-2 text-[11px] sm:text-xs font-mono font-medium uppercase tracking-wider text-crimson leading-relaxed">
+            <span class="w-1.5 h-1.5 mt-[0.55em] shrink-0 rounded-full bg-crimson inline-block"></span>
+            <span>RESEARCHER · HUMAN-AI INTERACTION &amp; COGNITIVE OFFLOADING IN LEARNING</span>
           </div>
 
           <div class="space-y-3">
             <h1 class="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-ink leading-[1.12]">
               Eunice Kwan Chae Park
             </h1>
-            <p class="text-sm sm:text-base font-medium text-ink-muted leading-relaxed">
-              B.S. Candidate in Creative Technology Management, Underwood International College, Yonsei University &middot; Exchange Student at Wellesley College (cross-registered at MIT)
+            <p class="text-sm sm:text-base font-medium text-ink-muted leading-relaxed [text-wrap:balance]">
+              <span class="block">B.S. Candidate in Creative Technology Management</span>
+              <span class="block">Underwood International College, Yonsei University</span>
             </p>
           </div>
 
           <!-- Research Vision (from CV Research Interests) -->
           <div class="pt-1 border-l-2 border-crimson pl-5">
             <p class="font-serif text-lg sm:text-[19px] text-ink leading-[1.7] font-normal">
-              I study <span class="italic text-crimson font-medium">cognitive offloading</span> in learning&mdash;how learners delegate their thinking to generative AI&mdash;and design adaptive interventions that keep them cognitively engaged rather than replacing their critical thinking. A second thread examines how AI design choices, such as default settings and gendered personas, encode cultural bias, and how interfaces can make these defaults visible and contestable. I am applying for Fall 2027 graduate programs in Human-Centered AI, Information Science, and Media Arts &amp; Sciences.
+              I study <span class="italic text-crimson font-medium">cognitive offloading</span> in learning&mdash;how learners delegate their thinking to generative AI&mdash;and design adaptive interventions that keep them cognitively engaged rather than replacing their critical thinking. A second thread examines how AI design choices, such as default settings and gendered personas, encode cultural bias, and how interfaces can make these defaults visible and contestable.
             </p>
           </div>
 
@@ -212,18 +213,6 @@
               Google Scholar
             </a>
 
-            <button
-              id="copy-email-btn"
-              type="button"
-              data-email="eunicepark@yonsei.ac.kr"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-surface-border text-sm font-medium text-ink hover:border-crimson hover:text-crimson transition-colors cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              Copy Email
-            </button>
-
             <a
               href="https://www.linkedin.com/in/eunicekcpark/"
               target="_blank"
@@ -235,6 +224,18 @@
               </svg>
               LinkedIn
             </a>
+
+            <button
+              id="copy-email-btn"
+              type="button"
+              data-email="eunicepark@yonsei.ac.kr"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-surface-border text-sm font-medium text-ink hover:border-crimson hover:text-crimson transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Copy Email
+            </button>
           </div>
         </div>
 
@@ -1244,11 +1245,12 @@
        ===================================================================== -->
   <footer class="border-t border-surface-border bg-surface">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <p class="text-sm font-medium text-ink">&copy; 2026 Eunice Kwan Chae Park</p>
-        <p class="font-mono text-[11px] text-ink-subtle">eunicepark@yonsei.ac.kr &middot; Last updated November 2026</p>
+      <div>
+        <p class="text-sm font-medium text-ink leading-snug">&copy; 2026 Eunice Kwan Chae Park</p>
+        <p class="text-sm text-ink-muted leading-snug mt-0.5">eunicepark@yonsei.ac.kr</p>
+        <p class="text-xs text-ink-subtle mt-2.5">Last updated December 2026</p>
       </div>
-      <div class="flex flex-wrap items-center gap-5 text-xs font-mono text-ink-muted">
+      <div class="flex flex-nowrap items-center gap-3 sm:gap-5 text-[11px] sm:text-xs font-mono text-ink-muted whitespace-nowrap">
         <a href="#about" class="hover:text-crimson transition-colors">About</a>
         <a href="#portfolio" class="hover:text-crimson transition-colors">Projects</a>
         <a href="#publications" class="hover:text-crimson transition-colors">Publications</a>
@@ -1341,7 +1343,7 @@
           <h3 id="cv-modal-title" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
             Curriculum Vitae &mdash; Preview
           </h3>
-          <p class="text-[11px] text-ink-subtle mt-0.5">Last updated November 2026</p>
+          <p class="text-[11px] text-ink-subtle mt-0.5">Last updated December 2026</p>
         </div>
         <div class="flex items-center gap-2">
           <!--
