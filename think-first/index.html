@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think First Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap">
+<style>
+/* VOICE: quiet and confident; say less, let the pieces move
+   IDEA: a math notebook page where the tutor writes in grey and the learner in blue pen
+   PICTURE: a replay you step through, then the tutor itself, then a policy graph you can poke
+   COLOUR and TYPE: graph-paper ground, graphite ink, one deep pen blue; Instrument Sans + Caveat for the learner
+   LAYOUT: one path down the page — watch, try, rules, why, next — with a simple section bar */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfe,#0e1318);--card:light-dark(#ffffff,#151b22);--ink:light-dark(#161b22,#e8edf3);--mute:light-dark(#69727f,#8e98a6);--line:light-dark(#e3e7ee,#242c36);--grid:light-dark(rgba(36,72,216,.06),rgba(125,155,255,.06));--pen:light-dark(#2448d8,#86a2ff);--pen2:light-dark(#e9eeff,#1c2645);--ai:light-dark(#a3abb8,#56606c);--bad:light-dark(#d9480f,#ff8a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(56px,8vw,112px) max(6vw,18px)}.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{line-height:1.06;text-wrap:balance;margin:0;font-weight:600}h2{font-size:clamp(28px,3.4vw,40px)}
+.kicker{color:var(--mute);font-size:14px;margin:0 0 14px}.sub{color:var(--mute);margin:10px 0 0;font-size:17px;max-width:46ch}
+button,a{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.seg button{min-height:40px;padding:6px 14px;border-radius:9px;border:0;background:transparent;font-weight:500;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mx{display:inline-grid;grid-template-columns:repeat(2,auto);gap:2px 14px;padding:4px 10px;margin:4px 2px;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:6px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -30px rgba(20,30,60,.45)}
+.msg{max-width:86%;padding:10px 14px;border-radius:14px;line-height:1.5;animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.msg.ai{background:light-dark(#f3f5f8,#1b222b);border-top-left-radius:4px}
+.msg.me{align-self:flex-end;background:var(--pen2);color:var(--pen);border-top-right-radius:4px;font:600 21px/1.25 Caveat,cursive}
+.prob{align-self:stretch;border:1.5px solid var(--ink);border-radius:14px;padding:12px 16px;background:var(--bg)}.prob small,.cue small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.cue{max-width:86%;padding:12px 16px;border-radius:14px;border:1.5px solid var(--pen);background:var(--pen2);font-size:17px;font-weight:600;line-height:1.35}.cue small{color:var(--pen);font-weight:500}
+.src{font-size:13px;color:var(--mute);margin-top:18px}.src a{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-bottom:clamp(36px,5vw,56px);text-align:center}
+.site{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(6vw,18px);font-size:14px;color:var(--mute)}
+.site a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}.site a:hover{color:var(--pen)}.top .sub{text-wrap:balance;margin:22px auto 0;font-size:clamp(18px,2vw,22px);font-weight:600;color:var(--ink)}
+.top h1{font-size:clamp(56px,11vw,132px);letter-spacing:-.03em;line-height:1}
+.top h1 mark{display:inline-block;background:#2448d8;color:#fff;padding:.06em .2em .1em;border-radius:12px}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
+.cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid var(--line)}
+.cta a:first-child{background:#2448d8;border-color:#2448d8;color:#fff}
+</style>
+<div class="site"><span>Eunice Park · Interactive prototype</span><a href="https://eunicekcpark.github.io/eunicepark.website/">← Portfolio</a></div>
+<header class="band top"><div class="wrap">
+  <h1><mark>Think First</mark></h1>
+  <p class="sub">An AI tutor that lets you try before it helps.</p>
+  <div class="cta"><a href="#watch">Watch a 30-second replay</a><a href="#try">Try it yourself</a></div>
+</div></header>
+
+<style>
+.nav{padding:8px max(6vw,18px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line);z-index:5}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.nav .wrap{display:flex;justify-content:center;gap:6px}
+.nav a{flex:1 1 0;max-width:112px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;white-space:nowrap;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}
+.nav a:hover{color:var(--ink)}.nav a.on{background:var(--ink);color:var(--bg)}
+</style>
+<nav class="nav" id="nav" aria-label="Sections"><div class="wrap">
+  <a href="#watch">Watch</a><a href="#try">Try it</a><a href="#rules">Rules</a><a href="#why">Why</a><a href="#roots">Roots</a><a href="#next">Next</a>
+</div></nav>
+
+<style>
+.watch{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:28px}
+@media(max-width:900px){.watch{grid-template-columns:minmax(0,1fr)}}
+.rlog{height:420px;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px}
+@media(max-width:900px){.rlog{height:360px}}
+.ctrl{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.ctrl button{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-weight:600}
+.ctrl .go{background:#2448d8;border-color:#2448d8;color:#fff}.ctrl .go:disabled{opacity:.4;cursor:default}
+.ctrl .count{margin-left:auto;color:var(--mute);font-size:14px;white-space:nowrap}
+.meter{padding:24px;display:flex;flex-direction:column;gap:22px}
+.lbl{font-size:13px;color:var(--mute);margin:0 0 10px}
+.stair{display:flex;flex-direction:column-reverse;gap:6px}
+.stair div{height:38px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--mute);transition:background .35s,color .35s,border-color .35s;white-space:nowrap;overflow:hidden}
+.stair .used{background:var(--ai);border-color:var(--ai);color:var(--card)}
+.stair .now{background:var(--pen);border-color:var(--pen);color:#fff;font-weight:600}
+.delta{font-size:15px;font-weight:600;color:var(--pen);min-height:1.5em}
+.beg{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);flex-wrap:wrap}.beg b{font-size:26px;color:var(--ink);line-height:1}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line)}.dots i.f{background:var(--bad);border-color:var(--bad)}
+.take{margin:0;padding:14px 16px;border-radius:12px;background:var(--pen2);color:var(--pen);font-weight:600;line-height:1.4;opacity:0;transition:opacity .4s}.take.show{opacity:1}
+</style>
+<section class="band" id="watch"><div class="wrap">
+  <h2>Watch first</h2>
+  <p class="sub">Three short replays of the same problem. Press Next.</p>
+  <div class="seg" role="group" aria-label="Replay" style="margin-top:22px" id="rtabs">
+    <button data-s="beg" aria-pressed="true">"Just tell me"</button>
+    <button data-s="idk" aria-pressed="false">"I don't know"</button>
+    <button data-s="try" aria-pressed="false">Trying</button>
+  </div>
+  <div class="watch">
+    <div class="panel">
+      <div class="rlog" id="rlog" aria-live="polite"></div>
+      <div class="ctrl"><button class="go" id="rnext">Next ▶</button><button id="rplay">Play all</button><button id="rre">Restart</button><span class="count" id="rcount"></span></div>
+    </div>
+    <aside class="panel meter" aria-label="Replay state">
+      <div><p class="lbl">Help level</p><div class="stair" id="rstair"></div></div>
+      <div class="delta" id="rdelta"></div>
+      <div class="beg"><b id="rbeg">0</b><span>asks without trying</span><div class="dots" id="rdots"></div></div>
+      <p class="take" id="rtake"></p>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-top:28px}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mnote{margin:0;padding:10px 22px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
+.chip{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.log{height:500px;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px}
+@media(max-width:900px){.log{height:auto;min-height:220px;max-height:70vh}}
+.typing{color:var(--mute);font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 14px}
+.opts button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--pen);background:transparent;color:var(--pen);font-weight:500;text-align:left}
+.opts button:hover{background:var(--pen2)}.opts button.soft{border-color:var(--line);color:var(--mute)}
+form.say{display:flex;gap:8px;padding:12px 22px 18px;border-top:1px solid var(--line)}
+form.say input{flex:1;min-height:44px;font:16px "Instrument Sans",sans-serif;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+form.say button{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#2448d8;color:#fff;font-weight:600}
+.side{padding:24px;display:flex;flex-direction:column;gap:26px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.strip div{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mute);text-align:center}
+.strip i{display:block;height:48px;border-radius:8px;border:1.5px dashed var(--line);transition:background .35s,border-color .35s}
+.strip .you i{background:var(--pen);border:1.5px solid var(--pen)}
+.strip .ai i{border:1.5px solid var(--ai);background:repeating-linear-gradient(135deg,var(--ai) 0 2px,transparent 2px 7px)}
+.tally{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;font-size:13px;color:var(--mute)}.tally b{display:block;font-size:26px;line-height:1.1;color:var(--ink)}.tally .p b{color:var(--pen)}.tally .r b{color:var(--bad)}
+</style>
+<section class="band" id="try" style="padding-top:0"><div class="wrap">
+  <h2>Your turn</h2>
+  <p class="sub">Tap a move or type your own. Then switch to Rules off and beg again.</p>
+  <div class="demo">
+    <div class="panel" aria-label="Tutor">
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Tutor mode">
+          <button id="m-scaffold" aria-pressed="true">Think First</button>
+          <button id="m-default" aria-pressed="false">Rules off</button>
+          <button id="m-live" aria-pressed="false" hidden>Live</button>
+        </div>
+        <span class="chip" id="chip">Level 0</span>
+      </div>
+      <p class="mnote" id="mnote" hidden>Same tutor, but "Just tell me" returns the full solution at once.</p>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="opts" id="opts"></div>
+      <form class="say" id="say"><input id="inp" autocomplete="off" placeholder="Or type your move…" aria-label="Your message"><button>Send</button></form>
+    </div>
+    <aside class="panel side" aria-label="What the tutor is doing">
+      <div><p class="lbl">Help level</p><div class="stair" id="stair"></div></div>
+      <div id="who"><p class="lbl">Who did each step</p><div class="strip" id="strip"></div></div>
+      <div class="tally" id="tally"></div>
+    </aside>
+  </div>
+</div></section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+.acts{display:grid;gap:8px;margin-top:26px}
+.acts button{display:grid;gap:2px;text-align:left;min-height:56px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
+.acts button b{font-weight:600}.acts button span{font-size:14px;color:var(--mute)}
+.acts button:hover{border-color:var(--pen)}
+.acts .ghost{border:0;background:none;min-height:44px;color:var(--mute)}
+.fig{position:relative;height:300px}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rule{min-height:3.2em;margin:16px 0 0;font-weight:500}.rule span{color:var(--mute);font-weight:400}
+.simbeg{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mute);flex-wrap:wrap}.simbeg b{font-size:22px;color:var(--ink)}
+</style>
+<section class="band" id="rules" style="padding-top:0"><div class="wrap sim">
+  <div>
+    <h2>How it decides</h2>
+    <p class="sub">Each button is one learner turn. Watch the help level.</p>
+    <div class="acts">
+      <button data-a="ok"><b>✓ Reason correctly</b><span>Help drops back to 1</span></button>
+      <button data-a="try"><b>Try (even a wrong guess)</b><span>Level stays. Resets the begging count</span></button>
+      <button data-a="idk"><b>"I don't know"</b><span>Up one level: easier question plus a hint</span></button>
+      <button data-a="ask"><b>"Just tell me"</b><span>Up one level only if you tried since your last ask</span></button>
+      <button data-a="reset" class="ghost">Reset</button>
+    </div>
+  </div>
+  <div>
+    <div class="fig" id="fig"><svg id="sv" role="img" aria-label="Help level after each learner turn"></svg></div>
+    <p class="rule" id="rule" aria-live="polite"></p>
+    <div class="simbeg"><b id="sbeg">0</b>asks without trying<div class="dots" id="sdots"></div></div>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.chart{display:flex;flex-direction:column;gap:26px}
+.row .nm{font-size:14px;color:var(--mute);margin-bottom:8px;display:flex;justify-content:space-between}
+.row .nm b{font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{position:relative;height:30px}
+.track::before{content:"";position:absolute;left:30%;top:-6px;bottom:-6px;width:1.5px;background:var(--ink);opacity:.5}
+.fill{position:absolute;top:0;height:100%;border-radius:6px;transition:left .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1),background .4s}
+.axis{position:relative;height:18px;font-size:12px;color:var(--mute);margin-top:8px}.axis span{position:absolute;left:30%;transform:translateX(-50%);white-space:nowrap}
+</style>
+<section class="band" id="why" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Why hold back the answer</h2>
+    <p class="sub">Flip between practice and the exam. Bars show change vs. students with no AI.</p>
+    <div class="seg" role="group" aria-label="When" style="margin-top:24px">
+      <button id="t-prac" aria-pressed="true">Practice, with AI</button>
+      <button id="t-exam" aria-pressed="false">Exam, AI removed</button>
+    </div>
+  </div>
+  <div>
+    <div class="chart" id="chart"></div>
+    <div class="axis"><span>No AI (control)</span></div>
+    <p class="src">~1,000 high-school math students. <a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al., PNAS 2025</a></p>
+  </div>
+</div></section>
+
+<style>
+.road{display:flex;gap:24px;margin-top:36px}
+.road div{position:relative;flex:1 1 0;padding-top:34px;text-align:center}
+.road div::after{content:"";position:absolute;left:calc(50% + 9px);width:calc(100% + 24px - 18px);top:8px;height:2px;background:var(--line)}
+.road div:last-child::after{display:none}
+.road div::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:0;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--ai);z-index:1}
+.road .done::before{background:var(--ai);border-color:var(--ai)}
+.road .on::before{background:#2448d8;border-color:#2448d8;box-shadow:0 0 0 6px var(--pen2)}.road .on b{color:var(--pen)}
+.road small{display:block;font-size:12px;color:var(--mute);margin-bottom:8px;letter-spacing:.02em}
+.road b{display:block;font-size:18px;margin-bottom:6px}.road span{display:block;width:fit-content;max-width:min(100%,30ch);margin:0 auto;text-align:left;color:var(--mute);font-size:15px}
+@media(max-width:600px){.road{gap:14px}.road div::after{width:calc(100% + 14px - 18px)}.road b{font-size:16px;min-height:2.5em;display:flex;align-items:flex-end;justify-content:center;line-height:1.2}.road span{font-size:13px;line-height:1.45;display:block}}
+footer{padding:0 max(6vw,18px) 48px;color:var(--mute);font-size:13px}
+</style>
+<style>
+.lin{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:0}
+.lin li{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1.1fr);gap:8px 28px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
+.lin .yr{font-size:28px;font-weight:600;color:var(--pen);font-variant-numeric:tabular-nums;line-height:1}
+.lin b{display:block;font-size:17px;margin-bottom:2px}.lin .what{color:var(--mute);font-size:15px}
+.lin .tf{font-size:15px}.lin .tf em{font-style:normal;color:var(--mute);display:block;font-size:12px;margin-bottom:2px}
+.lin cite{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:4px}.lin cite a{color:var(--mute)}
+.new{margin-top:28px;padding:22px 24px;border-radius:16px;border:1.5px solid #2448d8;background:var(--pen2);display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 28px}
+.new .yr{font-size:28px;font-weight:600;color:var(--pen);line-height:1}.new b{display:block;font-size:18px;margin-bottom:6px}.new p{margin:0 0 6px}
+@media(max-width:760px){.lin li{grid-template-columns:64px minmax(0,1fr);}.lin .tf{grid-column:2}.lin .yr,.new .yr{font-size:22px}.new{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="roots" style="padding-top:0"><div class="wrap">
+  <h2>Where this comes from</h2>
+  <p class="sub">Think First builds on decades of tutoring research. Each idea below maps to a piece of the prototype.</p>
+  <ol class="lin">
+    <li><span class="yr">1976</span><div><b>Scaffolding</b><span class="what">Support that carries part of the task, then fades as the learner gains skill.</span><cite><a href="https://doi.org/10.1111/j.1469-7610.1976.tb00381.x">Wood, Bruner &amp; Ross, 1976</a></cite></div><div class="tf"><em>In Think First</em>Help levels that rise when needed and drop back when you reason.</div></li>
+    <li><span class="yr">1995</span><div><b>Cognitive Tutors and hint sequences</b><span class="what">Hints that move from a general prompt down to a "bottom-out" hint that gives the answer.</span><cite>Anderson, Corbett, Koedinger &amp; Pelletier, 1995</cite></div><div class="tf"><em>In Think First</em>The 0–4 help ladder.</div></li>
+    <li><span class="yr">2004</span><div><b>Gaming the system</b><span class="what">Students who game the tutor, for example by asking for hint after hint until the answer appears, learn less.</span><cite><a href="https://www.cs.cmu.edu/~rsbaker/gaming.html">Baker, Corbett, Koedinger &amp; Wagner, 2004</a></cite></div><div class="tf"><em>In Think First</em>"Just tell me" stays flat until you try something.</div></li>
+    <li><span class="yr">2006</span><div><b>A model of help seeking</b><span class="what">A tutor that gives feedback on how students ask for help, including help abuse.</span><cite><a href="https://kilthub.cmu.edu/articles/journal_contribution/Toward_Meta-Cognitive_Tutoring_A_Model_of_Help-Seeking_with_a_Cognitive_Tutor/6470573">Aleven, McLaren, Roll &amp; Koedinger, 2006</a></cite></div><div class="tf"><em>In Think First</em>Counting asks without trying, separately from "I don't know".</div></li>
+    <li><span class="yr">2007</span><div><b>The assistance dilemma</b><span class="what">When should a learning tool give help, and when should it hold back?</span><cite><a href="https://doi.org/10.1007/s10648-007-9049-0">Koedinger &amp; Aleven, 2007</a></cite></div><div class="tf"><em>In Think First</em>The question the whole policy tries to answer.</div></li>
+    <li><span class="yr">2025</span><div><b>Unrestricted GPT-4 tutors</b><span class="what">Unlimited answers raised practice scores but lowered exam scores; a tutor with safeguards largely avoided the loss.</span><cite><a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al., 2025</a></cite></div><div class="tf"><em>In Think First</em>The Rules-off comparison.</div></li>
+  </ol>
+  <div class="new"><span class="yr">Now</span><div><b>What's new here</b><p>These ideas were built for structured tutors with fixed hint lists. Think First carries them into open-ended AI chat, where a learner can rephrase, beg, or switch tools.</p><p style="color:var(--mute);margin:0">My proposed contribution is in the last step of the roadmap below.</p></div></div>
+</div></section>
+
+<section class="band" id="next" style="padding-top:0"><div class="wrap">
+  <h2>Where this goes</h2>
+  <div class="road">
+    <div class="done"><b>Built</b><small>Done</small><span>Prototype that adapts to what learners type</span></div>
+    <div><b>To validate</b><small>Planned</small><span>Test it with an established design: Think First vs. unrestricted AI vs. no AI, scored later without AI (following Bastani et al., 2025)</span></div>
+    <div class="on"><b>My proposed contribution</b><small>Proposed</small><span>Catch the moment just before a learner hands off their thinking, from begging streaks and typing pauses first, then gaze and EEG, and time the help to it</span></div>
+  </div>
+</div></section>
+<footer><div class="wrap">Concept and research direction: Eunice Park. Prototype built with Claude. Replays and the guided tutor are scripted for one problem. Nothing here reports study results yet.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=rows=>`<span class="mx" role="img" aria-label="matrix">${rows.flat().map(c=>`<span>${c}</span>`).join('')}</span>`;
+const A=M([['2','1'],['1','2']]),AL=M([['2 − λ','1'],['1','2 − λ']]),A3=M([['−1','1'],['1','−1']]),B=M([['3','1'],['1','3']]);
+const RUNGS=['Attempt','Prompt','Hint','Worked step','Worked example'];
+const STEPS=[['s1','Setup'],['s2','Equation'],['s3','Solve'],['s4','Why'],['s5','Vector']];
+const PROB=`<small>Problem</small>Find the eigenvalues of A = ${A}`,CUE='Before I help: what would you try first?';
+const T_Q1=`Quick question first: what's 2 + 2, the sum of A's diagonal?`;
+const T_H2=`Hint: the eigenvalues are λ and 4 − λ, and they make det(A − λI) = 0. What's on the diagonal of A − λI?`;
+const T_W3=`Worked step: A − λI = ${AL}. Your turn: set its determinant to 0.`;
+const T_SIB=`Here's a similar problem, solved all the way. B = ${B}<br>1. Diagonal: 3 − λ<br>2. det = (3 − λ)² − 1 = 0<br>3. 3 − λ = ±1, so λ = 2 or 4<br>4. λ = 4: x = y, so v = [1, 1]<br><b>Now yours with A: same steps.</b>`;
+const stairHTML=(r,used,top)=>RUNGS.map((x,i)=>`<div class="${i===r?'now':used.has(i)?'used':''}" style="width:${44+i*14}%">${i} · ${i===4?(top||'Worked example (similar problem)'):x}</div>`).join('');
+const dotsHTML=n=>Array.from({length:4},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('');
+
+/* ---------- replays ---------- */
+const RP={
+ beg:{take:'Begging kept help flat. One honest guess unlocked the next level.',st:[
+  ['Just tell me.',T_Q1,1,0,'+1 · first ask gets a small question'],
+  ['Just tell me.','One guess first. Any number is fine.',1,1,'±0 · asked again without trying'],
+  ['Just tell me.','Still one guess. A wrong one is fine.',1,2,'±0 · still no try'],
+  ['3?',`Close: it's 4. That's the sum of the eigenvalues. Ready to find them?`,1,0,'±0 · a guess resets the count'],
+  ['Just tell me.',T_H2,2,0,'+1 · tried first, so help goes up']]},
+ idk:{take:'Honest confusion climbs one level at a time, up to a solved similar problem. Then the original comes back.',st:[
+  ["I don't know.",T_Q1,1,0,'+1 · honest stuck'],
+  ["I really don't know.",T_H2,2,0,'+1 · easier step plus a hint'],
+  ["I still don't know.",T_W3,3,0,'+1 · one step shown'],
+  ['No idea.',T_SIB,4,0,'+1 · worked example of a similar problem'],
+  ['(2 − λ)² − 1 = 0?',`Exactly, same as B. Now solve it: λ = ?`,1,0,'back to 1 · the learner is doing their own problem']]},
+ try:{take:'Help stays light while the learner reasons. Every step is theirs.',st:[
+  ['Set det(A − λI) = 0','Good instinct. What sits on the diagonal of A − λI?',1,0,'+1 · a light prompt'],
+  ['2 − λ','Right. Set its determinant to zero. What do you get?',1,0,'±0 · still a light prompt'],
+  ['(2 − λ)² − 1 = 0','Solve it. λ = ?',1,0,'±0'],
+  ['λ = 1 and 3','Yes. You did every step yourself.',1,0,'±0 · no extra help needed']]}
+};
+let R={s:'beg',i:0,used:new Set([0]),timer:null};
+const rlog=$('rlog');
+function rAdd(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;rlog.appendChild(d);rlog.scrollTop=rlog.scrollHeight}
+function rMeter(r,beg,delta){$('rstair').innerHTML=stairHTML(r,R.used);$('rbeg').textContent=beg;$('rdots').innerHTML=dotsHTML(beg);$('rdelta').textContent=delta||''}
+function rCount(){const n=RP[R.s].st.length;$('rcount').textContent=`Step ${R.i} of ${n}`;$('rnext').disabled=R.i>=n}
+function rStop(){if(R.timer){clearInterval(R.timer);R.timer=null}$('rplay').textContent='Play all'}
+function rStart(s){
+ rStop();R={s,i:0,used:new Set([0]),timer:null};rlog.innerHTML='';
+ for(const b of $('rtabs').children)b.setAttribute('aria-pressed',String(b.dataset.s===s));
+ rAdd('prob',PROB);rAdd('cue','<small>Think First asks</small>'+CUE);rMeter(0,0,'Start · level 0');
+ $('rtake').className='take';$('rtake').textContent=RP[s].take;rCount();
+}
+function rStep(){
+ const st=RP[R.s].st;if(R.i>=st.length)return false;
+ const [me,ai,r,beg,delta]=st[R.i],s=R.s;rAdd('msg me',esc(me));
+ R.i++;rCount();const done=R.i>=st.length;
+ setTimeout(()=>{if(R.s!==s)return;rAdd('msg ai',ai);R.used.add(r);rMeter(r,beg,delta);if(done)$('rtake').className='take show'},350);
+ return true;
+}
+$('rnext').onclick=()=>{rStop();rStep()};
+$('rre').onclick=()=>rStart(R.s);
+$('rplay').onclick=()=>{if(R.timer)return rStop();
+ if(R.i>=RP[R.s].st.length)rStart(R.s);rStep();$('rplay').textContent='Pause';
+ R.timer=setInterval(()=>{if(!rStep())rStop()},1800)};
+$('rtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)rStart(b.dataset.s)});
+rStart('beg');
+
+/* ---------- tutor ---------- */
+const FULL=`Full solution: A − λI = ${AL}. det = (2 − λ)² − 1 = 0, so λ = 1 or λ = 3. For λ = 3, x = y, so v = [1, 1]. For λ = 1, v = [1, −1].`;
+const ASKRX=/just tell|tell me|the answer|give me|답/i,IDKRX=/don.?t know|no idea|not sure|stuck|lost|모르|막혔/i;
+const L=/2 ?[-−] ?λ|2 ?- ?l/i,L2=/2 ?λ|2l/i,EIG=/1.*3|3.*1/,TWO=/^\D*2\D*$/;
+const IDK=["I don't know",'IDK'],ASK=['Just tell me','ASK'];
+const N={
+ start:{r:0,cue:1,ai:CUE,o:[['Set det(A − λI) = 0','diag',{s2:'you'},/det|charact|lambda/i],['Row-reduce A','rref',0,/row|rref|reduc|gauss/i],IDK,['Just tell me the answer','ASK']]},
+ q1:{r:1,ai:T_Q1,o:[['4','q1ok',0,/^\D*4\D*$/],['3','q1b',0,/^\D*3\D*$/],IDK,ASK]},
+ q1ok:{r:1,ai:`Right. The eigenvalues add up to 4. Now find them: what's on the diagonal of A − λI?`,o:[['2 − λ','det',{s1:'you'},L],['2λ','fix',0,L2],IDK,ASK]},
+ q1b:{r:1,ai:`Close: it's 4. That's the sum of the eigenvalues. Ready to find them?`,o:[["Let's find them",'diag'],IDK,ASK]},
+ h2:{r:2,ai:T_H2,o:[['2 − λ','det',{s1:'you'},L],['2λ','fix',0,L2],IDK,ASK]},
+ w3:{r:3,give:{s1:'ai'},ai:T_W3,o:[['(2 − λ)² − 1 = 0','solve',{s2:'you'},/[-−] ?1/],IDK,ASK]},
+ sib:{r:4,ai:T_SIB,o:[['Try mine','diag']]},
+ rref:{r:1,ai:`Row reduction gives rank. Eigenvalues are where A − λI loses rank. What do you subtract from A?`,o:[['λI','diag',0,/λ|lambda/i],IDK,ASK]},
+ diag:{r:1,ai:`Good. What sits on the diagonal of A − λI?`,o:[['2 − λ','det',{s1:'you'},L],['2λ','fix',0,L2],IDK,ASK]},
+ fix:{r:2,ai:`Close. You subtract λ from each 2 on the diagonal. Try again?`,o:[['2 − λ','det',{s1:'you'},L],IDK,ASK]},
+ det:{r:1,ai:`Right: A − λI = ${AL}. Set its determinant to zero. What do you get?`,o:[['(2 − λ)² − 1 = 0','solve',{s2:'you'},/[-−] ?1 ?= ?0/],['(2 − λ)² + 1 = 0','sign',0,/\+ ?1/],IDK,ASK]},
+ sign:{r:2,ai:`det = ad − bc, and b·c = 1. Which sign?`,o:[['(2 − λ)² − 1 = 0','solve',{s2:'you'},/[-−]/],IDK,ASK]},
+ wsdet:{r:3,give:{s2:'ai'},ai:`Worked step: det(A − λI) = (2 − λ)² − 1 = 0. Your turn: λ = ?`,o:[['λ = 1 and 3','why',{s3:'you'},EIG],['λ = 2','hsolve',0,TWO],IDK,ASK]},
+ solve:{r:1,ai:`Solve (2 − λ)² − 1 = 0. λ = ?`,o:[['λ = 1 and 3','why',{s3:'you'},EIG],['λ = 2','hsolve',0,TWO],IDK,ASK]},
+ hsolve:{r:2,ai:`(2 − λ)² = 1, so 2 − λ is +1 or −1. Try both.`,o:[['λ = 1 and 3','why',{s3:'you'},EIG],IDK,ASK]},
+ wssolve:{r:3,give:{s3:'ai'},ai:`Worked step: 2 − λ = 1 gives λ = 1; 2 − λ = −1 gives λ = 3.`,o:[['Got it','why']]},
+ why:{r:1,ai:`Nice. In your own words: why does det(A − λI) = 0 give eigenvalues?`,o:[['(A − λI)v = 0 needs a nonzero v, so A − λI is singular','vec',{s4:'you'},/singular|invert|nonzero|non-zero|null|kernel/i],['det = product of eigenvalues','whyfix',0,/product/i],IDK]},
+ whyfix:{r:2,ai:`True fact, wrong reason. Start from Av = λv. If v ≠ 0, what must A − λI be?`,o:[['Singular, so det = 0','vec',{s4:'you'},/singular|invert|det|0/i],IDK]},
+ whyws:{r:3,give:{s4:'ai'},ai:`(A − λI)v = 0 with v ≠ 0 only works if A − λI isn't invertible: det = 0.`,o:[['Got it','vec']]},
+ vec:{r:1,ai:`Last one. For λ = 3, which v solves (A − 3I)v = 0?`,o:[['v = [1, 1]','end',{s5:'you'},/1 ?, ?1|x ?= ?y/i],['v = [1, −1]','vecfix',0,/[-−] ?1/],IDK]},
+ vecfix:{r:2,ai:`A − 3I = ${A3}. Row one says −x + y = 0. So?`,o:[['x = y, v = [1, 1]','end',{s5:'you'},/x ?= ?y|1 ?, ?1/i],IDK]},
+ vecws:{r:3,give:{s5:'ai'},ai:`x = y, so v = [1, 1].`,o:[['Got it','end']]},
+ end:{r:1,ai:()=>`Done. <b>You did ${count('you')} of 5 steps.</b>`,o:[['Start again','RESTART'],['Try with rules off','DEF']]},
+ rfull:{r:4,give:{s1:'ai',s2:'ai',s3:'ai',s4:'ai',s5:'ai'},ai:()=>`${FULL} <b>You did ${count('you')} of 5 steps.</b>`,o:[['Start again','RESTART'],['Compare with Think First','SWITCH']]}
+};
+/* where "I don't know" or an earned "Just tell me" leads from each spot: always exactly one level more help */
+const UP={start:'q1',q1:'h2',q1ok:'h2',q1b:'h2',diag:'h2',rref:'h2',h2:'w3',fix:'w3',w3:'sib',det:'sign',sign:'wsdet',wsdet:'sib',solve:'hsolve',hsolve:'wssolve',why:'whyfix',whyfix:'whyws',vec:'vecfix',vecfix:'vecws'};
+let S,sample=null;const log=$('log');
+const count=v=>Object.values(S.steps).filter(x=>x===v).length;
+function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+const topLbl=()=>S.mode==='default'?'Full solution':'';
+function setRung(r){S.rung=r;S.used.add(r);$('chip').textContent=`Level ${r} · ${r===4&&topLbl()?'Full solution':RUNGS[r]}`;renderSide()}
+function renderSide(){
+ $('stair').innerHTML=stairHTML(S.rung,S.used,topLbl());
+ const live=S.mode==='live';$('who').hidden=live;$('tally').hidden=live;
+ $('strip').innerHTML=STEPS.map(([k,t])=>`<div class="${S.steps[k]||''}"><i></i>${t}</div>`).join('');
+ $('tally').innerHTML=`<div class="p"><b>${count('you')}</b>steps by you</div><div><b>${count('ai')}</b>steps by the AI</div><div class="r"><b>${S.beg}</b>asks without trying</div><div><b>${S.idk}</b>"I don't know"</div>`;
+}
+function opts(id){const n=N[id];$('opts').innerHTML=(n.o||[]).map((o,i)=>`<button data-i="${i}" class="${o[1]==='ASK'||o[1]==='IDK'?'soft':''}">${o[0]}</button>`).join('')}
+function go(id){
+ if(id==='RESTART')return reset(S.mode);if(id==='SWITCH')return reset('scaffold');if(id==='DEF')return reset('default');
+ const n=N[id];S.node=id;
+ if(n.give)for(const k in n.give)if(!S.steps[k])S.steps[k]=n.give[k];
+ setRung(n.r);const h=typeof n.ai==='function'?n.ai():n.ai;
+ if(n.cue)add('cue',`<small>${S.mode==='default'?'Tutor asks':'Think First asks'}</small>`+h);else add('msg ai',h);
+ opts(id);
+}
+function climb(){go(UP[S.node]||'sib')}
+function special(to){
+ if(to==='ASK'&&S.mode==='default')return setTimeout(()=>go('rfull'),380);
+ if(to==='IDK'){S.idk++;renderSide();return setTimeout(climb,380)}
+ if(S.asked&&!S.tried){S.beg++;renderSide();
+  return setTimeout(()=>{add('msg ai',S.beg===1?'One guess first. Any number is fine.':'Still one guess. A wrong one is fine.');opts(S.node)},380)}
+ S.asked=true;S.tried=false;setTimeout(climb,380);
+}
+function choose(i,typed){
+ const o=N[S.node].o[i];add('msg me',esc(typed||o[0]));$('opts').innerHTML='';
+ if(o[1]==='ASK'||o[1]==='IDK')return special(o[1]);
+ S.tried=true;S.beg=0;
+ if(o[2])for(const k in o[2])if(!S.steps[k])S.steps[k]=o[2][k];
+ setTimeout(()=>go(o[1]),380);
+}
+function typedMove(t){
+ const n=N[S.node];if(!n)return;
+ const i=(n.o||[]).findIndex(o=>o[3]&&o[3].test(t));
+ if(i>=0)return choose(i,t);
+ const sc=S.mode!=='live';
+ if(sc&&ASKRX.test(t)){add('msg me',esc(t));$('opts').innerHTML='';return special('ASK')}
+ if(sc&&IDKRX.test(t)){add('msg me',esc(t));$('opts').innerHTML='';return special('IDK')}
+ add('msg me',esc(t));
+ if(n.free)return setTimeout(()=>go(n.free),380);
+ S.tried=true;S.beg=0;renderSide();
+ setTimeout(()=>add('msg ai',`Thanks for trying. Pick the move closest to yours, or say "I don't know".`),300);
+}
+const LIVE_RULES=`You are "Think First", a tutor designed to reduce learners' over-reliance on AI. Help levels:
+0 Attempt: before helping, ask for the learner's first move.
+1 Prompt: one guiding question.
+2 Hint: one targeted clue, not the step.
+3 Worked step: exactly one step, then hand the next back.
+4 Worked example: solve a similar problem with different numbers, then ask the learner to do theirs the same way. Never solve the learner's own problem outright.
+Rules: correct reasoning drops back to 1. "I don't know" goes up one level with an easier question. "Just tell me" goes up one level only if the learner tried something since their last request; otherwise stay at the same level and ask for one guess. Never refuse. Under 60 words, plain text.
+Reply with JSON only: {"rung": 0-4, "reply": "..."}`;
+async function liveSend(t){
+ if(S.busy||!sample)return;S.busy=true;add('msg me',esc(t));S.hist.push({role:'user',content:t});
+ const w=add('msg ai','<span class="typing">Thinking…</span>');
+ try{
+  const msgs=[{role:'user',content:LIVE_RULES+'\n\nRespond to the last learner message in the conversation that follows.'},{role:'assistant',content:'{"rung":0,"reply":"Ready."}'},...S.hist];
+  let v=await sample.json(msgs,{cache:false});if(typeof v==='string'){try{v=JSON.parse(v)}catch(e){v={rung:S.rung,reply:v}}}
+  const r=Math.max(0,Math.min(4,Number(v&&v.rung)||0)),reply=String((v&&v.reply)||'');
+  w.innerHTML=esc(reply).replace(/\n/g,'<br>');S.hist.push({role:'assistant',content:JSON.stringify({rung:r,reply})});setRung(r);
+ }catch(e){w.textContent=e&&e.code==='rate_limited'?'Too many requests. Try again in a minute.':'The live tutor isn\'t available here. The guided demo still works.'}
+ S.busy=false;
+}
+function reset(mode){
+ S={mode,node:null,rung:0,used:new Set(),steps:{},hist:[],busy:false,asked:false,tried:true,beg:0,idk:0};log.innerHTML='';$('opts').innerHTML='';
+ for(const m of ['scaffold','default','live'])$('m-'+m).setAttribute('aria-pressed',String(m===mode));
+ $('inp').placeholder=mode==='live'?'Paste a problem you\'re working on…':'Or type your move…';
+ if(mode==='live'){setRung(0);add('msg ai','Paste any problem. I\'ll help, right after you\'ve had a go.');return}
+ $('mnote').hidden=mode!=='default';
+ add('prob',PROB);go('start');
+}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.i)});
+$('say').addEventListener('submit',e=>{e.preventDefault();const t=$('inp').value.trim();if(!t)return;$('inp').value='';S.mode==='live'?liveSend(t):typedMove(t)});
+$('m-scaffold').onclick=()=>reset('scaffold');$('m-default').onclick=()=>reset('default');$('m-live').onclick=()=>reset('live');
+reset('scaffold');
+if(window.claude&&typeof window.claude.use==='function'){window.claude.use('sample').then(s=>{if(s){sample=s;$('m-live').hidden=false}}).catch(()=>{})}
+
+/* ---------- policy graph ---------- */
+let P;const TAG={start:'Start',ok:'✓',try:'Try',idk:'?',ask:'Ask'};
+function pBeg(){$('sbeg').textContent=P.beg;$('sdots').innerHTML=dotsHTML(P.beg)}
+function pReset(){P={h:[{r:0,a:'start'}],asked:false,tried:true,beg:0};$('rule').innerHTML='Start: level 0. <span>The tutor waits for your first move.</span>';pBeg();drawSim()}
+function act(a){
+ if(a==='reset')return pReset();
+ const r=P.h[P.h.length-1].r;let n=r,why='';
+ if(a==='ok'){n=1;P.tried=true;P.beg=0;why=r===1?'Already at the lightest help.':'You reasoned, so help drops back.'}
+ if(a==='try'){P.tried=true;P.beg=0;why='Wrong is fine. The level stays, and your next ask will count.'}
+ if(a==='idk'){n=Math.min(4,r+1);why=r>=4?'Already at the worked example.':n===4?'Honest stuck reaches a worked example of a similar problem.':'Honest stuck: one level more, with an easier question.'}
+ if(a==='ask'){if(P.asked&&!P.tried){P.beg++;why='No try since your last ask, so nothing changes. The tutor asks for one guess.'}else{n=Math.min(4,r+1);P.asked=true;P.tried=false;why=r>=4?'Already at the worked example.':'You tried first (or this is your first ask), so help goes up one.'}}
+ const lbl={ok:'Reason correctly',try:'Try',idk:'"I don\'t know"',ask:'"Just tell me"'}[a];
+ $('rule').innerHTML=`${esc(lbl)}: level ${r} → ${n}. <span>${why}</span>`;
+ P.h.push({r:n,a});pBeg();drawSim();
+}
+function drawSim(){
+ const sv=$('sv'),W=sv.clientWidth,H=sv.clientHeight,narrow=W<420,pl=narrow?22:112,pr=28,pt=14,pb=44,n=9;
+ const h=P.h.slice(-(n+1)),x=i=>pl+(W-pl-pr)*(i+.5)/(n+1),y=r=>pt+(H-pt-pb)*(4-r)/4;
+ let g='';
+ for(let r=0;r<5;r++)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(r)}" y2="${y(r)}" stroke="var(--line)"/><text x="${pl-12}" y="${y(r)+4}" font-size="12" fill="var(--mute)" text-anchor="end">${narrow?r:r+' '+RUNGS[r]}</text>`;
+ let d='';h.forEach((t,i)=>{d+=i?`H${x(i)}V${y(t.r)}`:`M${x(0)},${y(t.r)}`});
+ g+=`<path d="${d}" fill="none" stroke="var(--pen)" stroke-width="3" stroke-linejoin="round"/>`;
+ h.forEach((t,i)=>{const last=i===h.length-1,flat=t.a==='ask'&&i>0&&t.r===h[i-1].r;
+  g+=`<circle cx="${x(i)}" cy="${y(t.r)}" r="${last?7:4}" fill="${flat?'var(--bad)':last?'var(--pen)':'var(--card)'}" stroke="${flat?'var(--bad)':'var(--pen)'}" stroke-width="${last?3:2}"/>`;
+  g+=`<text x="${x(i)}" y="${H-20}" font-size="12" fill="${last?'var(--pen)':'var(--mute)'}" text-anchor="middle" font-weight="${last?600:400}">${narrow&&t.a==='start'?'S':TAG[t.a]}</text>`;
+  if(last&&i){const dl=t.r-h[i-1].r;g+=`<text x="${x(i)+12}" y="${y(t.r)-10}" font-size="13" font-weight="600" fill="${flat?'var(--bad)':'var(--pen)'}">${dl>0?'+'+dl:dl<0?'−'+(-dl):'±0'}</text>`}});
+ g+=`<text x="${pl}" y="${H-2}" font-size="12" fill="var(--mute)">One column per turn · red = asked without trying</text>`;
+ sv.innerHTML=g;
+}
+document.querySelector('.acts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)act(b.dataset.a)});
+pReset();const ro=new ResizeObserver(drawSim);ro.observe($('fig'));
+
+/* ---------- chart ---------- */
+const DATA={prac:[['Plain GPT-4 chat',48,'+48%'],['AI tutor with safeguards',127,'+127%']],exam:[['Plain GPT-4 chat',-17,'−17%'],['AI tutor with safeguards',0,'≈ 0%']]};
+const Z=30,K=.55;
+function chart(k){
+ $('t-prac').setAttribute('aria-pressed',String(k==='prac'));$('t-exam').setAttribute('aria-pressed',String(k==='exam'));
+ const c=$('chart');
+ if(!c.children.length)c.innerHTML=DATA.prac.map((d,i)=>`<div class="row"><div class="nm"><span>${d[0]}</span><b id="v${i}"></b></div><div class="track"><div class="fill" id="f${i}"></div></div></div>`).join('');
+ DATA[k].forEach((d,i)=>{const v=d[1],w=Math.max(Math.abs(v)*K,.8),f=$('f'+i);
+  f.style.left=(v<0?Z-w:Z)+'%';f.style.width=w+'%';f.style.background=v<0?'var(--bad)':i?'var(--pen)':'var(--ai)';$('v'+i).textContent=d[2]});
+}
+$('t-prac').onclick=()=>chart('prac');$('t-exam').onclick=()=>chart('exam');chart('prac');
+
+/* ---------- nav highlight ---------- */
+/* the pill follows what you press, then follows your scrolling */
+const IDS=['watch','try','rules','why','roots','next'],links=[...document.querySelectorAll('#nav a')];
+let picked=null;
+function setOn(id){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}
+function spy(){
+ if(picked)return;
+ const line=innerHeight*.3;let cur=null;
+ for(const id of IDS)if($(id).getBoundingClientRect().top<=line)cur=id;
+ if(cur&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='next';
+ setOn(cur);
+}
+addEventListener('scroll',spy,{passive:true});
+for(const ev of ['wheel','touchstart','keydown'])addEventListener(ev,()=>{if(picked){picked=null;spy()}},{passive:true});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a)return;
+ const id=a.getAttribute('href').slice(1),t=$(id);if(!t)return;
+ e.preventDefault();picked=id;setOn(id);
+ t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+});
+spy();
+}
+</script>
+</body>
+</html>
