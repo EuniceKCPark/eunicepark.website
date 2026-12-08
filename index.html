@@ -44,35 +44,6 @@
     };
   </script>
 
-  <!-- Minimal Print Styling so "Print / Save PDF" from the CV Modal outputs a clean academic CV -->
-  <style>
-    @media print {
-      body.printing-cv > *:not(#cv-modal) {
-        display: none !important;
-      }
-      body.printing-cv #cv-modal {
-        position: static !important;
-        inset: auto !important;
-        background: #ffffff !important;
-        padding: 0 !important;
-        overflow: visible !important;
-        display: block !important;
-      }
-      body.printing-cv #cv-modal-panel {
-        box-shadow: none !important;
-        border: none !important;
-        max-width: 100% !important;
-        max-height: none !important;
-        overflow: visible !important;
-      }
-      body.printing-cv #cv-modal-panel > div {
-        overflow: visible !important;
-      }
-      body.printing-cv .no-print {
-        display: none !important;
-      }
-    }
-  </style>
 </head>
 <body id="top" class="bg-white text-ink font-sans antialiased selection:bg-crimson-light selection:text-crimson overflow-x-hidden">
 
@@ -90,26 +61,28 @@
         <a href="#portfolio" class="text-sm font-medium text-ink-muted hover:text-ink transition-colors">Projects</a>
         <a href="#publications" class="text-sm font-medium text-ink-muted hover:text-ink transition-colors">Publications</a>
         <a href="#experience" class="text-sm font-medium text-ink-muted hover:text-ink transition-colors">Experience</a>
-        <button
-          type="button"
-          data-open-cv
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-ink text-xs font-mono font-medium tracking-wide text-ink hover:bg-ink hover:text-white transition-all cursor-pointer"
+        <a
+          href="https://eunicekcpark.github.io/eunicepark.website/Eunice_Kwan_Chae_Park_CV.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-ink text-xs font-mono font-medium tracking-wide text-ink hover:bg-ink hover:text-white transition-all"
         >
           CV
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
           </svg>
-        </button>
+        </a>
       </nav>
 
       <div class="flex md:hidden items-center gap-2">
-        <button
-          type="button"
-          data-open-cv
+        <a
+          href="https://eunicekcpark.github.io/eunicepark.website/Eunice_Kwan_Chae_Park_CV.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
           class="px-3 py-1.5 rounded-md border border-ink text-xs font-mono font-medium text-ink hover:bg-ink hover:text-white transition-colors"
         >
           CV
-        </button>
+        </a>
         <button
           id="mobile-menu-btn"
           type="button"
@@ -189,16 +162,17 @@
 
           <!-- Action Bar -->
           <div class="pt-4 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              data-open-cv
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ink text-white text-sm font-medium hover:bg-crimson transition-colors cursor-pointer"
+            <a
+              href="https://eunicekcpark.github.io/eunicepark.website/Eunice_Kwan_Chae_Park_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ink text-white text-sm font-medium hover:bg-crimson transition-colors"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
               View CV
-            </button>
+            </a>
 
             <a
               href="https://scholar.google.com/citations?hl=en&amp;user=zmtmTXsAAAAJ"
@@ -956,7 +930,7 @@
               <span class="font-mono text-[11px] text-ink-subtle">27(5), 826&ndash;840</span>
             </div>
             <h3 class="text-base sm:text-[17px] font-semibold text-ink leading-snug">
-              Learning Outcomes and Evaluation Methods of Artificial Intelligence-Assisted Entrepreneurship Course
+              Learning Outcomes and Evaluation Methods of Artificial Intelligence-Assisted Entrepreneurship Course <span class="font-normal text-ink-subtle">(in Korean)</span>
             </h3>
             <p class="text-sm text-ink-muted">
               Lee, J., &amp; <strong class="font-semibold text-ink underline decoration-crimson/40 underline-offset-4">Park, K. C.</strong> &middot; <em class="text-ink">Journal of the Korea Academia-Industrial Cooperation Society</em>, 2026, 27(5), 826&ndash;840.
@@ -1232,7 +1206,7 @@
         <a href="#portfolio" class="hover:text-crimson transition-colors">Projects</a>
         <a href="#publications" class="hover:text-crimson transition-colors">Publications</a>
         <a href="#experience" class="hover:text-crimson transition-colors">Experience</a>
-        <button type="button" data-open-cv class="hover:text-crimson transition-colors cursor-pointer">CV</button>
+        <a href="https://eunicekcpark.github.io/eunicepark.website/Eunice_Kwan_Chae_Park_CV.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-crimson transition-colors">CV</a>
       </div>
     </div>
   </footer>
@@ -1300,239 +1274,6 @@
         >
           Close Case Study
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       MODAL 2: ACADEMIC CV PREVIEW MODAL (WITH PRINT / SAVE PDF)
-       ===================================================================== -->
-  <div
-    id="cv-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="cv-modal-title"
-    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/50 backdrop-blur-xs"
-  >
-    <div id="cv-modal-panel" class="bg-white rounded-xl border border-surface-border shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="no-print px-6 py-4 border-b border-surface-border bg-surface flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h3 id="cv-modal-title" class="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
-            Curriculum Vitae &mdash; Preview
-          </h3>
-          <p class="text-[11px] text-ink-subtle mt-0.5">Last updated December 2026</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <!--
-            EDITABLE PDF DOWNLOAD LINK:
-            Upload Eunice_Kwan_Chae_Park_CV.pdf to the same folder as index.html,
-            then uncomment the <a> tag below for one-click PDF download.
-          -->
-          <!--
-          <a
-            href="Eunice_Kwan_Chae_Park_CV.pdf"
-            download
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md border border-surface-border bg-white text-xs font-mono font-medium text-ink hover:border-ink transition-colors"
-          >
-            Download PDF
-          </a>
-          -->
-          <button
-            id="print-cv-btn"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-crimson text-white text-xs font-mono font-medium hover:bg-crimson-dark transition-colors cursor-pointer"
-          >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-            </svg>
-            Print / Save PDF
-          </button>
-          <button
-            type="button"
-            data-close-modal="cv-modal"
-            aria-label="Close CV Modal"
-            class="p-2 rounded-lg text-ink-muted hover:text-ink hover:bg-white transition-colors cursor-pointer"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Printable CV Document Body -->
-      <div class="p-7 sm:p-10 overflow-y-auto space-y-7 text-ink">
-        <div class="pb-5 border-b-2 border-ink text-center space-y-1.5">
-          <h2 class="font-serif text-3xl font-medium tracking-tight">Eunice Kwan Chae Park</h2>
-          <p class="text-xs font-mono text-ink-muted">
-            eunicepark@yonsei.ac.kr &middot;
-            <a href="https://www.linkedin.com/in/eunicekcpark/" target="_blank" rel="noopener noreferrer" class="underline decoration-ink/30 hover:text-crimson">LinkedIn</a> &middot;
-            <a href="https://scholar.google.com/citations?hl=en&amp;user=zmtmTXsAAAAJ" target="_blank" rel="noopener noreferrer" class="underline decoration-ink/30 hover:text-crimson">Google Scholar</a> &middot;
-            U.S. Citizen &middot; Languages: English, Korean
-          </p>
-        </div>
-
-        <!-- Education -->
-        <div class="space-y-3">
-          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-crimson border-b border-surface-border pb-1">Education</h4>
-          <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-            <div>
-              <p class="text-sm font-semibold text-ink">Yonsei University, Seoul, Republic of Korea</p>
-              <p class="text-sm text-ink-muted">B.S. in Creative Technology Management, Underwood International College</p>
-              <p class="text-sm text-ink-muted">Cumulative GPA: 3.92/4.3 &middot; Major GPA: 4.05/4.3</p>
-            </div>
-            <span class="font-mono text-xs text-ink-subtle shrink-0">Expected February 2027</span>
-          </div>
-          <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
-            <div>
-              <p class="text-sm font-semibold text-ink">Wellesley College, MA, U.S.</p>
-              <p class="text-sm text-ink-muted">Exchange Student; cross-registered at Massachusetts Institute of Technology</p>
-            </div>
-            <span class="font-mono text-xs text-ink-subtle shrink-0">Fall 2025</span>
-          </div>
-        </div>
-
-        <!-- Research Interests -->
-        <div class="space-y-2">
-          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-crimson border-b border-surface-border pb-1">Research Interests</h4>
-          <ul class="list-disc list-outside pl-5 space-y-1.5 text-sm text-ink-muted leading-relaxed">
-            <li><strong class="text-ink">Human-AI Interaction &amp; Cognitive Offloading in Learning:</strong> how learners delegate thinking to generative AI, and adaptive interventions that keep them cognitively engaged rather than replacing their critical thinking.</li>
-            <li><strong class="text-ink">Responsible AI &amp; Interface Defaults:</strong> how AI design choices, such as default settings and gendered personas, encode cultural bias, and how interfaces can make these defaults visible and contestable.</li>
-          </ul>
-        </div>
-
-        <!-- Publications -->
-        <div class="space-y-3">
-          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-crimson border-b border-surface-border pb-1">Publications <span class="normal-case tracking-normal text-ink-subtle font-normal">(* Co-first authors)</span></h4>
-          <p class="text-xs font-semibold text-ink">Peer Reviewed</p>
-          <ul class="space-y-2 text-sm text-ink-muted leading-relaxed">
-            <li>[J1] <strong class="text-ink">Park, E. K. C.*</strong>, Park, K.*, Park, W. H., &amp; Jeon, E. Y. &ldquo;Project Integrity: A Biomarker-Driven Blueprint and Machine Learning Framework for Predicting Technostress in Digital Educational Environments.&rdquo; <em class="text-ink">IEEE Access</em>, 2026. doi:10.1109/ACCESS.2026.3753408</li>
-            <li>[J2] <strong class="text-ink">Park, E. K. C.</strong>, Park, W. H., &amp; Jeon, E. Y. &ldquo;The Intersection of Psychological Distress, Cardiovascular Health, and Allostatic Load in Occupational Settings: Implications for Preventive Medicine, Occupational Health, and Clinical Management.&rdquo; <em class="text-ink">Medicina</em>, 2026, 62(10), 1841.</li>
-            <li>[J3] Park, K.*, <strong class="text-ink">Park, E. K. C.*</strong>, Park, W. H., &amp; Jeon, E. Y. &ldquo;From Reactive to Proactive Healthcare: Synergizing Wearable Biomarkers and Machine Learning in Digital Therapeutics.&rdquo; <em class="text-ink">Bioengineering</em>, 2026, 13(9), 977.</li>
-            <li>[J4] Lee, J., &amp; <strong class="text-ink">Park, K. C.</strong> &ldquo;Learning Outcomes and Evaluation Methods of Artificial Intelligence-Assisted Entrepreneurship Course.&rdquo; <em class="text-ink">Journal of the Korea Academia-Industrial Cooperation Society</em>, 2026, 27(5), 826&ndash;840.</li>
-          </ul>
-          <p class="text-xs font-semibold text-ink pt-1">Under Review</p>
-          <ul class="space-y-2 text-sm text-ink-muted leading-relaxed">
-            <li>[R1] <strong class="text-ink">Park, E. K. C.*</strong>, Park, K.*, Park, W. H., &amp; Jeon, E. Y. &ldquo;Bridging Biological Learning and Artificial Intelligence: A Comprehensive Review of Neuroplasticity, Neuromorphic Engineering, and Cognitive Emulation.&rdquo; <em class="text-ink">Neural Networks</em>, second-round revision.</li>
-            <li>[R2] <strong class="text-ink">Park, E. K. C.*</strong>, Park, K.*, Park, W. H., &amp; Jeon, E. Y. &ldquo;Applied Artificial Intelligence in Non-Contact Stress Monitoring: Integrating Vision AI, Multimodal Sensor Fusion, and Cognitive Digital Twins.&rdquo; <em class="text-ink">IEEE Access</em>, second-round revision.</li>
-            <li>[R3] <strong class="text-ink">Park, E. K. C.</strong>, &amp; Lee, J. &ldquo;Mental Health Management for Entrepreneurs: Navigating Stressors and Evaluating AI-Driven Interventions.&rdquo; <em class="text-ink">Journal of Business Venturing Insights</em>, under review.</li>
-          </ul>
-          <p class="text-xs font-semibold text-ink pt-1">Working Paper</p>
-          <ul class="space-y-2 text-sm text-ink-muted leading-relaxed">
-            <li>[W1] <strong class="text-ink">Park, E. K. C.</strong>, Park, K., Park, W. H., &amp; Jeon, E. Y. &ldquo;Neuro-computational Perspectives on Social Brain Networks in Human-Machine Interaction.&rdquo; Manuscript in preparation.</li>
-          </ul>
-        </div>
-
-        <!-- Research Experience -->
-        <div class="space-y-3">
-          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-crimson border-b border-surface-border pb-1">Research Experience</h4>
-          <div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-              <p class="text-sm font-semibold text-ink">DEY Lab, Yonsei University &mdash; <span class="font-normal italic">Undergraduate Researcher (Advisor: Younah Kang)</span></p>
-              <span class="font-mono text-xs text-ink-subtle shrink-0">September 2026 &ndash; Present</span>
-            </div>
-            <ul class="list-disc list-outside pl-5 mt-1 space-y-1 text-sm text-ink-muted leading-relaxed">
-              <li>Proposed a study on detecting the moment learners offload their thinking to generative AI and adapting AI support at that moment, presented at a lab meeting (October 2026).</li>
-            </ul>
-          </div>
-          <div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-              <p class="text-sm font-semibold text-ink">Underwood International College, Yonsei University &mdash; <span class="font-normal italic">Research Assistant (Advisor: Joosung Lee)</span></p>
-              <span class="font-mono text-xs text-ink-subtle shrink-0">March 2025 &ndash; Present</span>
-            </div>
-            <ul class="list-disc list-outside pl-5 mt-1 space-y-1 text-sm text-ink-muted leading-relaxed">
-              <li>As first author of a mixed-methods evaluation of an AI mental-health chatbot (Wysa), recruited undergraduate participants, selected the PSS-10, and collected pre- and post-intervention survey data.</li>
-              <li>Analyzed stress scores and open-ended feedback, finding that the chatbot&rsquo;s context-blind responses limited its benefit and pointing to the need for adaptive support.</li>
-              <li>Revised a qualitative case study of generative AI use in entrepreneurship education (95 students, 23 teams) over 10+ rounds, including the journal revision, strengthening its literature on academic integrity, AI literacy, and AI ethics.</li>
-            </ul>
-          </div>
-          <div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-              <p class="text-sm font-semibold text-ink">Medical School, Jeonbuk National University &mdash; <span class="font-normal italic">Research Assistant (Advisor: Woo Hyun Park)</span></p>
-              <span class="font-mono text-xs text-ink-subtle shrink-0">February 2026 &ndash; Present</span>
-            </div>
-            <ul class="list-disc list-outside pl-5 mt-1 space-y-1 text-sm text-ink-muted leading-relaxed">
-              <li>Synthesized neuroimaging studies (fMRI, EEG, fNIRS) on social brain networks in human-machine interaction, drafting sections linking these findings to generative AI-based interaction design.</li>
-              <li>Co-drafted a review connecting synaptic plasticity and STDP to spiking neural network design, deriving implications for adaptive AI systems that respond to shifts in human engagement.</li>
-              <li>Reviewed wearable biomarker and ML pipeline literature to characterize the shift toward proactive, ML-driven digital therapeutics.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Projects -->
-        <div class="space-y-3">
-          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-crimson border-b border-surface-border pb-1">Projects</h4>
-          <div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-              <p class="text-sm font-semibold text-ink">Passive Media and Social Presence During Solo Dining</p>
-              <span class="font-mono text-xs text-ink-subtle shrink-0">Fall 2026</span>
-            </div>
-            <p class="text-xs italic text-ink-subtle">IID3013 User Experience Research Methods (Prof. Younah Kang), Yonsei University</p>
-            <ul class="list-disc list-outside pl-5 mt-1 space-y-1 text-sm text-ink-muted leading-relaxed">
-              <li>Co-conducted a three-phase qualitative study: a screening survey (22 respondents), a five-day meal diary (9 participants, 59 meals), and diary-prompted follow-up interviews.</li>
-              <li>Designed the screening survey and led the context-and-behavior strand of a 16-study literature review; open-coded four participants&rsquo; interview transcripts in ATLAS.ti.</li>
-            </ul>
-          </div>
-          <div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-              <p class="text-sm font-semibold text-ink">Reliance on AI Coding: Hacker News Annotation Study</p>
-              <span class="font-mono text-xs text-ink-subtle shrink-0">Fall 2026</span>
-            </div>
-            <p class="text-xs italic text-ink-subtle">IID2019 Introduction to Social Computing (Prof. Jean Young Song), Yonsei University</p>
-            <ul class="list-disc list-outside pl-5 mt-1 space-y-1 text-sm text-ink-muted leading-relaxed">
-              <li>Collected 654 public Hacker News comments with a self-written Python scraper, designed to respect the site&rsquo;s request limits and remove personal information.</li>
-              <li>Developed a four-label codebook for how commenters describe relying on AI to build software (delegate, supervise, resist, no stance), sharpening the line between supervising and delegating after a first labeling round.</li>
-              <li>After labeling a 100-comment sample, tested the codebook&rsquo;s consistency with a blind re-label of 30 items (Cohen&rsquo;s &kappa; = 0.54, computed by hand) and traced disagreements to specific label boundaries.</li>
-            </ul>
-          </div>
-          <div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-              <p class="text-sm font-semibold text-ink">She, the Interface | Virtual Exhibition on AI Persona Design | <a href="https://eunicekcpark.github.io/she-the-interface/" target="_blank" rel="noopener noreferrer" class="font-normal underline decoration-ink/30 hover:text-crimson">Link</a></p>
-              <span class="font-mono text-xs text-ink-subtle shrink-0">Spring 2026</span>
-            </div>
-            <p class="text-xs italic text-ink-subtle">UIC3576 Visual Culture (Prof. Nayeon Kim), Yonsei University</p>
-            <ul class="list-disc list-outside pl-5 mt-1 space-y-1 text-sm text-ink-muted leading-relaxed">
-              <li>Curated a virtual exhibition (deployed via Metasteps) analyzing gender bias in Korean AI interface design through visual culture theory.</li>
-              <li>Designed a concept for an interactive entrance kiosk that would make visitors&rsquo; passive acceptance of default system settings visible and open to question, translating a human-AI delegation problem into an experiential design intervention.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Teaching -->
-        <div class="space-y-3">
-          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-crimson border-b border-surface-border pb-1">Teaching Experience</h4>
-          <div>
-            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-              <p class="text-sm font-semibold text-ink">Underwood International College, Yonsei University &mdash; <span class="font-normal italic">Teaching Assistant (4 semesters)</span></p>
-              <span class="font-mono text-xs text-ink-subtle shrink-0">March 2025 &ndash; Present</span>
-            </div>
-            <p class="text-xs italic text-ink-subtle">CTM 2002 Information Systems Management; CTM 2010 Entrepreneurially Managing in Creative Technology Management</p>
-            <ul class="list-disc list-outside pl-5 mt-1 space-y-1 text-sm text-ink-muted leading-relaxed">
-              <li>Developed course materials, including class readings on medical information systems, lecture slides on business process management, and a case study on VUNO Inc.</li>
-              <li>Produced recorded case presentations (DJI Technology; entrepreneurial personality types and MBTI) and presented own prior course project in class as a model case.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Skills -->
-        <div class="space-y-2">
-          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-crimson border-b border-surface-border pb-1">Technical Skills</h4>
-          <ul class="list-disc list-outside pl-5 space-y-1 text-sm text-ink-muted leading-relaxed">
-            <li><strong class="text-ink">Programming:</strong> Python (pandas, NumPy, Matplotlib, Requests, MNE-Python)</li>
-            <li><strong class="text-ink">Research Methods:</strong> Web scraping via public APIs; codebook development and qualitative coding; intra-rater reliability (Cohen&rsquo;s &kappa;); semi-structured interviews; survey design</li>
-            <li><strong class="text-ink">EEG:</strong> Preprocessing and analysis of a public EEG dataset with MNE-Python</li>
-            <li><strong class="text-ink">Design &amp; Prototyping:</strong> Figma</li>
-          </ul>
-        </div>
-
-        <!-- Honors -->
-        <div class="space-y-2">
-          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-crimson border-b border-surface-border pb-1">Academic Honors &amp; Funding</h4>
-          <ul class="space-y-1 text-sm text-ink-muted leading-relaxed">
-            <li class="flex flex-col sm:flex-row sm:justify-between gap-0.5"><span>Startup Grant, Yonsei Enterprise Support Foundation (₩1M)</span><span class="font-mono text-xs text-ink-subtle shrink-0">Summer 2025</span></li>
-            <li class="flex flex-col sm:flex-row sm:justify-between gap-0.5"><span>Highest Honor Roll (Summa Cum Laude), Yonsei University</span><span class="font-mono text-xs text-ink-subtle shrink-0">Spring 2025</span></li>
-          </ul>
-        </div>
       </div>
     </div>
   </div>
@@ -1797,7 +1538,6 @@
          5. MODAL MANAGEMENT
          ------------------------------------------------------------------- */
       const projectModal = document.getElementById('project-modal');
-      const cvModal = document.getElementById('cv-modal');
 
       function openModal(modalEl) {
         if (!modalEl) return;
@@ -1813,7 +1553,6 @@
 
       function closeAllModals() {
         closeModal(projectModal);
-        closeModal(cvModal);
       }
 
       function handleOpenProject(cardEl) {
@@ -1867,36 +1606,13 @@
         });
       });
 
-      document.querySelectorAll('[data-open-cv]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          openModal(cvModal);
-        });
-      });
-
-      const printCvBtn = document.getElementById('print-cv-btn');
-      let isFramed = false;
-      try { isFramed = window.self !== window.top; } catch (err) { isFramed = true; }
-      if (printCvBtn && isFramed) {
-        // Printing is blocked inside embedded viewers (e.g., shared preview links)
-        printCvBtn.classList.add('hidden');
-      }
-      if (printCvBtn && !isFramed) {
-        printCvBtn.addEventListener('click', function () {
-          document.body.classList.add('printing-cv');
-          window.print();
-          setTimeout(function () {
-            document.body.classList.remove('printing-cv');
-          }, 500);
-        });
-      }
-
       document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           closeModal(document.getElementById(btn.getAttribute('data-close-modal')));
         });
       });
 
-      [projectModal, cvModal].forEach(function (modalEl) {
+      [projectModal].forEach(function (modalEl) {
         if (!modalEl) return;
         modalEl.addEventListener('click', function (e) {
           if (e.target === modalEl) closeModal(modalEl);
