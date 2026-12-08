@@ -39,14 +39,15 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,i
 <style>
 .top{padding-bottom:clamp(36px,5vw,56px);text-align:center}
 .site{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(6vw,18px);font-size:14px;color:var(--mute)}
-.site a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}.site a:hover{color:var(--pen)}.top .sub{text-wrap:balance;margin:22px auto 0;font-size:clamp(18px,2vw,22px);font-weight:600;color:var(--ink)}
+.site span{text-align:right}
+.site a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px 0 0;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}.site a:hover{color:var(--pen)}.top .sub{text-wrap:balance;margin:22px auto 0;font-size:clamp(18px,2vw,22px);font-weight:600;color:var(--ink)}
 .top h1{font-size:clamp(56px,11vw,132px);letter-spacing:-.03em;line-height:1}
 .top h1 mark{display:inline-block;background:#2448d8;color:#fff;padding:.06em .2em .1em;border-radius:12px}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
 .cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid var(--line)}
 .cta a:first-child{background:#2448d8;border-color:#2448d8;color:#fff}
 </style>
-<div class="site"><span>Eunice Park · Interactive prototype</span><a href="https://eunicekcpark.github.io/eunicepark.website/">← Portfolio</a></div>
+<div class="site"><a href="https://eunicekcpark.github.io/eunicepark.website/">← Portfolio</a><span>Eunice Park · Interactive prototype</span></div>
 <header class="band top"><div class="wrap">
   <h1><mark>Think First</mark></h1>
   <p class="sub">An AI tutor that lets you try before it helps.</p>
@@ -224,7 +225,7 @@ form.say button{min-height:44px;padding:0 18px;border-radius:10px;border:0;backg
 .road small{display:block;font-size:12px;color:var(--mute);margin-bottom:8px;letter-spacing:.02em}
 .road b{display:block;font-size:18px;margin-bottom:6px}.road span{display:block;width:fit-content;max-width:min(100%,30ch);margin:0 auto;text-align:left;color:var(--mute);font-size:15px}
 @media(max-width:600px){.road{gap:14px}.road div::after{width:calc(100% + 14px - 18px)}.road b{font-size:16px;min-height:2.5em;display:flex;align-items:flex-end;justify-content:center;line-height:1.2}.road span{font-size:13px;line-height:1.45;display:block}}
-footer{padding:0 max(6vw,18px) 48px;color:var(--mute);font-size:13px}
+footer{margin-top:clamp(40px,6vw,72px);padding:28px max(6vw,18px) 48px;border-top:1px solid var(--line);background:light-dark(rgba(22,27,34,.03),rgba(255,255,255,.025));color:var(--mute);font-size:13px;line-height:1.6}
 </style>
 <style>
 .lin{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:0}
