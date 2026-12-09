@@ -18,7 +18,7 @@
 body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(56px,8vw,112px) max(6vw,18px)}.wrap{max-width:1120px;margin:0 auto}
 h1,h2,h3{line-height:1.06;text-wrap:balance;margin:0;font-weight:600}h2{font-size:clamp(28px,3.4vw,40px)}
-.kicker{color:var(--mute);font-size:14px;margin:0 0 14px}.sub{color:var(--mute);margin:10px 0 0;font-size:17px;max-width:46ch}
+.kicker{color:var(--mute);font-size:14px;margin:0 0 14px}.sub{color:var(--mute);margin:10px 0 0;font-size:17px;max-width:60ch}
 button,a{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
 .seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--card);flex-wrap:wrap}
 .seg button{min-height:40px;padding:6px 14px;border-radius:9px;border:0;background:transparent;font-weight:500;color:var(--mute)}
@@ -108,13 +108,13 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,i
 </div></section>
 
 <style>
-.demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-top:28px}
+.demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:24px}
 @media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}
 .bar{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .mnote{margin:0;padding:10px 22px;font-size:14px;color:var(--mute);border-bottom:1px solid var(--line)}
 .chip{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
-.log{height:500px;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px}
-@media(max-width:900px){.log{height:auto;min-height:220px;max-height:70vh}}
+.log{min-height:240px;max-height:min(400px,50vh);overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:12px}
+@media(max-width:900px){.log{min-height:200px;max-height:65vh}}
 .typing{color:var(--mute);font-size:14px}
 .opts{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 14px}
 .opts button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--pen);background:transparent;color:var(--pen);font-weight:500;text-align:left}
@@ -122,17 +122,17 @@ button,a{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,i
 form.say{display:flex;gap:8px;padding:12px 22px 18px;border-top:1px solid var(--line)}
 form.say input{flex:1;min-height:44px;font:16px "Instrument Sans",sans-serif;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 form.say button{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#2448d8;color:#fff;font-weight:600}
-.side{padding:24px;display:flex;flex-direction:column;gap:26px}
+.side{padding:22px;display:flex;flex-direction:column;gap:20px}
 .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .strip div{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mute);text-align:center}
-.strip i{display:block;height:48px;border-radius:8px;border:1.5px dashed var(--line);transition:background .35s,border-color .35s}
+.strip i{display:block;height:38px;border-radius:8px;border:1.5px dashed var(--line);transition:background .35s,border-color .35s}
 .strip .you i{background:var(--pen);border:1.5px solid var(--pen)}
 .strip .ai i{border:1.5px solid var(--ai);background:repeating-linear-gradient(135deg,var(--ai) 0 2px,transparent 2px 7px)}
-.tally{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;font-size:13px;color:var(--mute)}.tally b{display:block;font-size:26px;line-height:1.1;color:var(--ink)}.tally .p b{color:var(--pen)}.tally .r b{color:var(--bad)}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;font-size:13px;color:var(--mute)}.tally b{display:block;font-size:26px;line-height:1.1;color:var(--ink)}.tally .p b{color:var(--pen)}.tally .r b{color:var(--bad)}
 </style>
 <section class="band" id="try" style="padding-top:0"><div class="wrap">
   <h2>Your turn</h2>
-  <p class="sub">Tap a move or type your own. Then switch to Rules off and beg again.</p>
+  <p class="sub">Tap a move or type your own, then switch to Rules off and beg.</p>
   <div class="demo">
     <div class="panel" aria-label="Tutor">
       <div class="bar">
@@ -263,6 +263,31 @@ footer{margin-top:clamp(40px,6vw,72px);padding:28px max(6vw,18px) 48px;border-to
 </div></section>
 <footer><div class="wrap">Designed by Eunice Park. Replays and the guided tutor are scripted for one problem. Nothing here reports study results yet.</div></footer>
 
+<style>
+/* compact sizing so Watch and Your turn each fit one screen */
+#watch,#try{padding-top:28px}
+#watch h2,#try h2{font-size:clamp(24px,2.6vw,32px)}
+#watch .sub,#try .sub{font-size:15px;margin-top:6px}
+#watch .watch,#try .demo{margin-top:16px}
+#watch .seg{margin-top:14px!important}
+.rlog{height:300px;padding:16px 18px;gap:10px}
+@media(max-width:900px){.rlog{height:280px}}
+.ctrl{padding:10px 14px}.ctrl button{min-height:40px;padding:0 16px}
+.meter{padding:18px;gap:14px}
+.stair{gap:5px}.stair div{height:30px;font-size:12px}
+.take{padding:10px 12px;font-size:14px}
+.beg b{font-size:22px}
+.bar{padding:10px}
+.log{min-height:190px;max-height:min(330px,44vh);padding:16px 18px;gap:10px}
+@media(max-width:900px){.log{min-height:180px;max-height:55vh}}
+.msg{font-size:15px;padding:9px 13px}.msg.me{font-size:19px}
+.cue{font-size:16px;padding:10px 14px}.prob{padding:10px 14px}
+.opts{padding:0 18px 12px}.opts button{min-height:40px;padding:6px 14px;font-size:15px}
+form.say{padding:10px 18px 14px}form.say input,form.say button{min-height:42px}
+.side{padding:18px;gap:14px}
+.strip i{height:30px}
+.tally{gap:10px 16px}.tally b{font-size:22px}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
