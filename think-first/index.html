@@ -263,6 +263,31 @@ footer{margin-top:clamp(40px,6vw,72px);padding:28px max(6vw,18px) 48px;border-to
 </div></section>
 <footer><div class="wrap">Designed by Eunice Park. Replays and the guided tutor are scripted for one problem. Nothing here reports study results yet.</div></footer>
 
+<style>
+/* compact sizing so Watch and Your turn each fit one screen */
+#watch,#try{padding-top:28px}
+#watch h2,#try h2{font-size:clamp(24px,2.6vw,32px)}
+#watch .sub,#try .sub{font-size:15px;margin-top:6px}
+#watch .watch,#try .demo{margin-top:16px}
+#watch .seg{margin-top:14px!important}
+.rlog{height:300px;padding:16px 18px;gap:10px}
+@media(max-width:900px){.rlog{height:280px}}
+.ctrl{padding:10px 14px}.ctrl button{min-height:40px;padding:0 16px}
+.meter{padding:18px;gap:14px}
+.stair{gap:5px}.stair div{height:30px;font-size:12px}
+.take{padding:10px 12px;font-size:14px}
+.beg b{font-size:22px}
+.bar{padding:10px}
+.log{min-height:190px;max-height:min(330px,44vh);padding:16px 18px;gap:10px}
+@media(max-width:900px){.log{min-height:180px;max-height:55vh}}
+.msg{font-size:15px;padding:9px 13px}.msg.me{font-size:19px}
+.cue{font-size:16px;padding:10px 14px}.prob{padding:10px 14px}
+.opts{padding:0 18px 12px}.opts button{min-height:40px;padding:6px 14px;font-size:15px}
+form.say{padding:10px 18px 14px}form.say input,form.say button{min-height:42px}
+.side{padding:18px;gap:14px}
+.strip i{height:30px}
+.tally{gap:10px 16px}.tally b{font-size:22px}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
