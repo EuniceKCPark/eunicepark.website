@@ -139,24 +139,27 @@
 
           <!-- Interactive Keyword Pills -->
           <div class="pt-2">
-            <p class="text-[11px] font-mono uppercase tracking-wider text-ink-subtle mb-2.5">Research Keywords</p>
+            <div class="flex items-baseline gap-3 mb-2.5">
+              <p class="text-[11px] font-mono uppercase tracking-wider text-ink-subtle">Research Keywords</p>
+              <button type="button" id="keyword-clear" class="hidden text-[11px] font-mono text-crimson hover:underline cursor-pointer">Clear</button>
+            </div>
             <div id="keyword-bar" class="flex flex-wrap gap-2">
-              <button type="button" data-keyword="hai" class="keyword-pill px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-surface-border text-ink-muted hover:border-crimson hover:text-crimson transition-all cursor-pointer">
+              <button type="button" aria-pressed="false" data-keyword="hai" class="keyword-pill px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-surface-border text-ink-muted hover:border-crimson hover:text-crimson transition-all cursor-pointer">
                 Human-AI Interaction
               </button>
-              <button type="button" data-keyword="offloading" class="keyword-pill px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-surface-border text-ink-muted hover:border-crimson hover:text-crimson transition-all cursor-pointer">
+              <button type="button" aria-pressed="false" data-keyword="offloading" class="keyword-pill px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-surface-border text-ink-muted hover:border-crimson hover:text-crimson transition-all cursor-pointer">
                 Cognitive Offloading in Learning
               </button>
-              <button type="button" data-keyword="responsible" class="keyword-pill px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-surface-border text-ink-muted hover:border-crimson hover:text-crimson transition-all cursor-pointer">
+              <button type="button" aria-pressed="false" data-keyword="responsible" class="keyword-pill px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-surface-border text-ink-muted hover:border-crimson hover:text-crimson transition-all cursor-pointer">
                 Responsible AI &amp; Interface Defaults
               </button>
-              <button type="button" data-keyword="qual" class="keyword-pill px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-surface-border text-ink-muted hover:border-crimson hover:text-crimson transition-all cursor-pointer">
+              <button type="button" aria-pressed="false" data-keyword="qual" class="keyword-pill px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-surface-border text-ink-muted hover:border-crimson hover:text-crimson transition-all cursor-pointer">
                 Qualitative &amp; Mixed Methods
               </button>
-              <button type="button" data-keyword="health" class="keyword-pill px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-surface-border text-ink-muted hover:border-crimson hover:text-crimson transition-all cursor-pointer">
+              <button type="button" aria-pressed="false" data-keyword="health" class="keyword-pill px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-surface-border text-ink-muted hover:border-crimson hover:text-crimson transition-all cursor-pointer">
                 Digital Health &amp; Biomarkers
               </button>
-              <button type="button" data-keyword="design" class="keyword-pill px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-surface-border text-ink-muted hover:border-crimson hover:text-crimson transition-all cursor-pointer">
+              <button type="button" aria-pressed="false" data-keyword="design" class="keyword-pill px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-surface-border text-ink-muted hover:border-crimson hover:text-crimson transition-all cursor-pointer">
                 Critical Design
               </button>
             </div>
@@ -465,7 +468,7 @@
       <div id="publications-list" class="divide-y divide-surface-border border-t border-b border-surface-border">
 
         <!-- J1 -->
-        <article data-status="published" class="pub-item py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <article data-tags="health" data-status="published" class="pub-item transition-opacity py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div class="space-y-1.5 max-w-4xl">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-[11px] font-semibold text-ink">[J1]</span>
@@ -492,7 +495,7 @@
         </article>
 
         <!-- J2 -->
-        <article data-status="published" class="pub-item py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <article data-tags="health hai" data-status="published" class="pub-item transition-opacity py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div class="space-y-1.5 max-w-4xl">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-[11px] font-semibold text-ink">[J2]</span>
@@ -519,7 +522,7 @@
         </article>
 
         <!-- J3 -->
-        <article data-status="published" class="pub-item py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <article data-tags="health" data-status="published" class="pub-item transition-opacity py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div class="space-y-1.5 max-w-4xl">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-[11px] font-semibold text-ink">[J3]</span>
@@ -546,7 +549,7 @@
         </article>
 
         <!-- J4 -->
-        <article data-status="published" class="pub-item py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <article data-tags="health" data-status="published" class="pub-item transition-opacity py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div class="space-y-1.5 max-w-4xl">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-[11px] font-semibold text-ink">[J4]</span>
@@ -573,7 +576,7 @@
         </article>
 
         <!-- J5 -->
-        <article data-status="published" class="pub-item py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <article data-tags="hai offloading qual" data-status="published" class="pub-item transition-opacity py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div class="space-y-1.5 max-w-4xl">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-[11px] font-semibold text-ink">[J5]</span>
@@ -600,7 +603,7 @@
         </article>
 
         <!-- R1 -->
-        <article data-status="review" class="pub-item py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <article data-tags="hai" data-status="review" class="pub-item transition-opacity py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div class="space-y-1.5 max-w-4xl">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-[11px] font-semibold text-ink">[R1]</span>
@@ -626,7 +629,7 @@
 
 
         <!-- R2 -->
-        <article data-status="review" class="pub-item py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <article data-tags="hai health qual" data-status="review" class="pub-item transition-opacity py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div class="space-y-1.5 max-w-4xl">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-[11px] font-semibold text-ink">[R2]</span>
@@ -651,7 +654,7 @@
         </article>
 
         <!-- W1 -->
-        <article data-status="working" class="pub-item py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <article data-tags="hai" data-status="working" class="pub-item transition-opacity py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div class="space-y-1.5 max-w-4xl">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-[11px] font-semibold text-ink">[W1]</span>
@@ -1599,44 +1602,65 @@
       });
 
       /* -------------------------------------------------------------------
-         7. INTERACTIVE KEYWORD PILLS (HIGHLIGHTS MATCHING PROJECT CARDS)
+         7. INTERACTIVE KEYWORD PILLS (MULTI-SELECT; HIGHLIGHTS MATCHING
+            DEMOS, PUBLICATIONS, AND RESEARCH ROWS — MATCH ANY SELECTED)
          ------------------------------------------------------------------- */
-      let activeKeyword = null;
+      const activeKeywords = new Set();
       const keywordPills = document.querySelectorAll('.keyword-pill');
+      const keywordClear = document.getElementById('keyword-clear');
       const projectCards = document.querySelectorAll('.project-card');
+      const pubCards = document.querySelectorAll('.pub-item');
+
+      function matches(el) {
+        if (activeKeywords.size === 0) return true;
+        const tags = (el.getAttribute('data-tags') || '').split(/\s+/);
+        return tags.some(function (t) { return activeKeywords.has(t); });
+      }
+
+      function applyKeywords() {
+        const on = activeKeywords.size > 0;
+        keywordPills.forEach(function (p) {
+          const isSelected = activeKeywords.has(p.getAttribute('data-keyword'));
+          p.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          p.classList.toggle('bg-crimson', isSelected);
+          p.classList.toggle('text-white', isSelected);
+          p.classList.toggle('border-crimson', isSelected);
+          p.classList.toggle('bg-surface', !isSelected);
+          p.classList.toggle('text-ink-muted', !isSelected);
+          p.classList.toggle('border-surface-border', !isSelected);
+        });
+        if (keywordClear) keywordClear.classList.toggle('hidden', !on);
+
+        projectCards.forEach(function (card) {
+          const hit = matches(card);
+          card.classList.toggle('opacity-45', !hit);
+          card.classList.toggle('ring-1', on && hit);
+          card.classList.toggle('ring-crimson/40', on && hit);
+        });
+        pubCards.forEach(function (item) {
+          item.classList.toggle('opacity-45', !matches(item));
+        });
+      }
 
       keywordPills.forEach(function (pill) {
         pill.addEventListener('click', function () {
           const kw = pill.getAttribute('data-keyword');
-          activeKeyword = activeKeyword === kw ? null : kw;
-
-          keywordPills.forEach(function (p) {
-            const isSelected = p.getAttribute('data-keyword') === activeKeyword;
-            p.classList.toggle('bg-crimson', isSelected);
-            p.classList.toggle('text-white', isSelected);
-            p.classList.toggle('border-crimson', isSelected);
-            p.classList.toggle('bg-surface', !isSelected);
-            p.classList.toggle('text-ink-muted', !isSelected);
-            p.classList.toggle('border-surface-border', !isSelected);
-          });
-
-          projectCards.forEach(function (card) {
-            const tags = (card.getAttribute('data-tags') || '').split(' ');
-            if (!activeKeyword || tags.includes(activeKeyword)) {
-              card.classList.remove('opacity-45');
-              card.classList.toggle('ring-1', !!activeKeyword);
-              card.classList.toggle('ring-crimson/40', !!activeKeyword);
-            } else {
-              card.classList.add('opacity-45');
-              card.classList.remove('ring-1', 'ring-crimson/40');
-            }
-          });
-
-          if (activeKeyword) {
-            showToast('Highlighting related projects below');
+          if (activeKeywords.has(kw)) activeKeywords.delete(kw); else activeKeywords.add(kw);
+          applyKeywords();
+          if (activeKeywords.size > 0) {
+            const n = Array.prototype.filter.call(projectCards, matches).length +
+                      Array.prototype.filter.call(pubCards, matches).length;
+            showToast('Highlighting ' + n + ' related item' + (n === 1 ? '' : 's') + ' below');
           }
         });
       });
+
+      if (keywordClear) {
+        keywordClear.addEventListener('click', function () {
+          activeKeywords.clear();
+          applyKeywords();
+        });
+      }
     })();
   </script>
 </body>
