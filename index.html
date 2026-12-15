@@ -1628,6 +1628,9 @@
           p.classList.toggle('bg-surface', !isSelected);
           p.classList.toggle('text-ink-muted', !isSelected);
           p.classList.toggle('border-surface-border', !isSelected);
+          // hover colour is crimson text, which would vanish on a crimson (selected) pill
+          p.classList.toggle('hover:text-crimson', !isSelected);
+          p.classList.toggle('hover:bg-crimson-dark', isSelected);
         });
         if (keywordClear) keywordClear.classList.toggle('hidden', !on);
 
